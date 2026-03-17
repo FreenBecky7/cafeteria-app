@@ -1,0 +1,162 @@
+<ion-header>
+  <ion-toolbar style="background-color: #FFF8E1;">
+    <ion-buttons slot="start">
+      <ion-back-button 
+        defaultHref="/login" 
+        icon="chevron-back-outline" 
+        style="color: #6D4C41;">
+      </ion-back-button>
+    </ion-buttons>
+    <ion-title class="header-title">
+      <img
+        src="https://static.vecteezy.com/system/resources/previews/023/495/214/non_2x/coffee-shop-logo-design-png.png"
+        alt="Logo"
+        style="width: 30px; height: 30px; margin-right: 10px; border-radius: 50%; box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);"
+      />
+      Bienvenido
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" style="background-color: #FFF8E1; padding: 20px;">
+  <div class="container">
+    <!-- Logo encima de los botones -->
+    <div class="logo-container">
+      <img 
+        src="https://static.vecteezy.com/system/resources/previews/023/495/214/non_2x/coffee-shop-logo-design-png.png"
+        alt="Logo"
+        class="logo-image"
+      />
+    </div>
+
+    <!-- Contenedor de botones -->
+    <div class="button-container">
+      <ion-button (click)="productos()" expand="full" class="custom-button primary-button">
+        Productos
+      </ion-button>
+
+      <!-- Mostrar botones solo si el usuario es admin -->
+      <div *ngIf="isAdmin()">
+        <ion-button (click)="pedidos()" expand="full" class="custom-button secondary-button">
+          Ver pedidos
+        </ion-button>    
+        <ion-button (click)="clientes()" expand="full" class="custom-button tertiary-button">
+          Ver clientes
+        </ion-button>
+      </div>
+    </div>
+
+    <!-- Sección de información -->
+    <div class="info-container">
+      <div class="info-card">
+        <h2 class="info-title">Sobre Nosotros</h2>
+        <p class="info-text">Somos una empresa dedicada a la venta de productos de alta calidad.</p>
+      </div>
+      <div class="info-card">
+        <h2 class="info-title">Contacto</h2>
+        <p class="info-text">Ponte en contacto con nosotros para más información.</p>
+      </div>
+    </div>
+  </div>
+</ion-content>
+
+<style>
+  /* Header */
+  .header-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Arial', sans-serif;
+    font-style: italic;
+    color: #6D4C41;
+    font-size: 24px;
+    margin: 0;
+  }
+
+  /* Contenedor principal */
+  .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Logo */
+  .logo-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+  }
+
+  .logo-image {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+  }
+
+  /* Botones */
+  .button-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 20px 0;
+  }
+
+  .custom-button {
+    margin: 10px 0;
+    width: 100%;
+    height: 50px;
+    border-radius: 25px;
+    font-family: 'Arial', sans-serif;
+    font-style: italic;
+    font-weight: bold;
+    color: #FFF;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+  }
+
+  .custom-button:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+  }
+
+  .primary-button {
+    --background: #FF7043;
+  }
+
+  .secondary-button {
+    --background: #D32F2F;
+  }
+
+  .tertiary-button {
+    --background: #FF9800;
+  }
+
+  /* Sección de información */
+  .info-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-gap: 20px;
+  }
+
+  .info-card {
+    background-color: #FFF;
+    border-radius: 10px;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    text-align: center;
+  }
+
+  .info-title {
+    font-family: 'Arial', sans-serif;
+    font-style: italic;
+    color: #6D4C41;
+    font-size: 20px;
+    margin-top: 0;
+  }
+
+  .info-text {
+    font-family: 'Arial', sans-serif;
+    color: #333;
+    line-height: 1.5;
+  }
+</style>

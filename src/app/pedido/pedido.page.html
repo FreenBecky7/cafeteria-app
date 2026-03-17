@@ -1,0 +1,47 @@
+<ion-header>
+  <ion-toolbar>
+      <ion-title>Nuevo Pedido</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <form (ngSubmit)="guardarPedido()" #pedidoForm="ngForm">
+      <ion-item>
+          <ion-label>Cliente ID</ion-label>
+          <ion-input type="text" [(ngModel)]="pedido.cliente_id" name="cliente_id" required></ion-input>
+      </ion-item>
+
+      <ion-item>
+          <ion-label>Nombre/Matrícula del Cliente</ion-label>
+          <ion-input type="text" [(ngModel)]="pedido.nombreMatricula" name="nombreMatricula" required></ion-input>
+      </ion-item>
+
+      <ion-list>
+          <ion-item *ngFor="let producto of pedido.productos">
+              <ion-label>{{ producto.producto_id }}</ion-label>
+              <ion-input type="number" [(ngModel)]="producto.cantidad" name="cantidad_{{producto.producto_id}}" required></ion-input>
+              <ion-input type="text" [(ngModel)]="producto.nota" name="nota_{{producto.producto_id}}"></ion-input>
+              <!-- Mostrar la imagen del producto -->
+              <ion-img [src]="producto.imagen" alt="{{ producto.producto_id }}" style="width: 50px; height: 50px;"></ion-img>
+          </ion-item>
+      </ion-list>
+
+      <ion-item>
+          <ion-label>Mesa</ion-label>
+          <ion-input type="text" [(ngModel)]="pedido.mesa" name="mesa" required></ion-input>
+      </ion-item>
+
+      <ion-item>
+          <ion-label>Mesero</ion-label>
+          <ion-input type="text" [(ngModel)]="pedido.mesero" name="mesero" required></ion-input>
+      </ion-item>
+
+      <ion-item>
+          <ion-label>Fecha</ion-label>
+          <ion-input type="datetime-local" [(ngModel)]="pedido.fecha" name="fecha" required></ion-input>
+      </ion-item>
+
+      <ion-button expand="full" type="submit">Guardar</ion-button>
+      <ion-button expand="full" (click)="cancelar()">Cancelar</ion-button>
+  </form>
+</ion-content>

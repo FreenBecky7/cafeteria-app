@@ -1,20 +1,50 @@
 <ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
+  <ion-toolbar style="background-color: #FFF8E1;">
+    <ion-title style="display: flex; align-items: center; justify-content: center; font-style: italic; color: #6D4C41;">
+      <!-- Logo -->
+      <img
+        src="https://static.vecteezy.com/system/resources/previews/023/495/214/non_2x/coffee-shop-logo-design-png.png"
+        alt="Logo"
+        style="width: 45px; height: 45px; margin-right: 10px; border-radius: 50%; box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);"
+      />
+      Cafeteria
     </ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content [fullscreen]="true" style="background-color: #FFF8E1;">
+  <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; padding: 20px;">
+    <!-- Logo -->
+    <div style="margin-bottom: 30px;">
+      <img
+        src="https://static.vecteezy.com/system/resources/previews/023/495/214/non_2x/coffee-shop-logo-design-png.png"
+        alt="Café Logo"
+        style="width: 150px; height: 150px; border-radius: 50%; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);"
+      />
+    </div>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+    <!-- Texto -->
+    <h2 style="color: #6D4C41; text-align: center; font-style: italic; margin-bottom: 20px;">
+      ¡Explora los servicios de nuestra cafetería!
+    </h2>
+
+    <!-- Botones -->
+    <ion-button
+      expand="full"
+      shape="round"
+      style="--background: #FF7043; font-style: italic; color: #FFF; border-radius: 20px; width: 200px; margin-bottom: 10px;"
+      routerLink="/login"
+    >
+      Iniciar Sesión
+    </ion-button>
+    <ion-button
+      expand="full"
+      shape="round"
+      fill="outline"
+      style="--background: #D32F2F; font-style: italic; color: #FFF; border-radius: 20px; width: 200px; border: 2px solid #D32F2F;"
+      routerLink="/register"
+    >
+      Registrarse
+    </ion-button>
   </div>
 </ion-content>

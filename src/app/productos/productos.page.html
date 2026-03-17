@@ -1,0 +1,105 @@
+<ion-content>
+  <ion-header>
+    <ion-toolbar style="background-color: #FFF8E1;">
+      <ion-buttons slot="start">
+        <ion-back-button
+          defaultHref="/login"
+          icon="chevron-back-outline"
+          style="color: #6D4C41;">
+        </ion-back-button>
+      </ion-buttons>
+      <ion-title class="header-title">
+        <img
+          src="https://static.vecteezy.com/system/resources/previews/023/495/214/non_2x/coffee-shop-logo-design-png.png"
+          alt="Logo"
+          style="width: 30px; height: 30px; margin-right: 10px; border-radius: 50%; box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);" />
+        Productos
+      </ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="product-list">
+    <ion-card *ngFor="let producto of productos" class="product-card">
+      <img [src]="producto.imagen" alt="Imagen del producto" class="product-image" />
+      <ion-card-content>
+        <h2 class="product-title">{{ producto.nombre }}</h2>
+        <p class="product-description">{{ producto.descripcion }}</p>
+        <p class="product-price">
+          Precio: {{ producto.precio | number: '1.2-2' | currency: 'USD' }}
+        </p>
+      </ion-card-content>
+      
+      <ion-item lines="none" *ngIf="isUser()" class="select-product">
+        <ion-checkbox [(ngModel)]="producto.seleccionado"></ion-checkbox>
+        <ion-label>Seleccionar</ion-label>
+      </ion-item>
+
+      <ion-item lines="none" *ngIf="isAdmin()" class="admin-buttons">
+        <ion-button color="warning" (click)="editarProducto(producto)">
+          <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+        </ion-button>
+        <ion-button color="danger" (click)="eliminarProducto(producto)">
+          <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+        </ion-button>
+      </ion-item>
+    </ion-card>
+  </div>
+
+  <div *ngIf="isUser()" class="order-button-container">
+    <ion-button expand="block" color="success" (click)="ordenarProductos()">
+      Ordenar Productos
+    </ion-button>
+  </div>
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end" *ngIf="isAdmin()">
+    <ion-fab-button (click)="abrirModal()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+  <ion-modal trigger="open-modal" (willDismiss)="onWillDismiss($event)">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-buttons slot="start">
+            <ion-button (click)="cancel()">Cancelar</ion-button>
+          </ion-buttons>
+          <ion-title>Registro de Producto</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="confirm()" [strong]="true">Confirmar</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="ion-padding">
+        <ion-item>
+          <ion-input
+            [(ngModel)]="producto.nombre"
+            placeholder="Nombre del producto"
+            required>
+          </ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-input
+            [(ngModel)]="producto.descripcion"
+            placeholder="Descripción del producto"
+            required>
+          </ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-input
+            type="number"
+            [(ngModel)]="producto.precio"
+            placeholder="Precio"
+            required>
+          </ion-input>
+        </ion-item>
+        <ion-item>
+          <input type="file" (change)="onFileSelected($event)" />
+        </ion-item>
+        <div class="image-preview">
+          <img [src]="producto.imagen" *ngIf="producto.imagen" alt="Vista previa de la imagen" />
+        </div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+</ion-content>

@@ -1,0 +1,97 @@
+<ion-header>
+  <ion-toolbar color="pastel-header">
+    <ion-buttons slot="start">
+      <ion-back-button 
+        defaultHref="/index" 
+        text="Volver" 
+        icon="chevron-back-outline" 
+        style="color: #6b705c;">
+      </ion-back-button>
+    </ion-buttons>
+    <ion-title>Usuario</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="content-custom">
+  <!-- Logo encima del botón -->
+  <div class="logo-container">
+    <img 
+      src="https://static.vecteezy.com/system/resources/previews/023/495/214/non_2x/coffee-shop-logo-design-png.png"
+      alt="Logo"
+      class="logo-image"
+    />
+  </div>
+
+  <!-- Contenedor de botones -->
+  <div class="button-container">
+    <ion-button (click)="productos()" expand="full" class="custom-button primary-button">
+      Ver productos
+    </ion-button>
+  </div>
+</ion-content>
+
+<!-- Estilos -->
+<style>
+  .header-custom {
+    background: linear-gradient(135deg, #FF7043, #FFA726);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+  .header-title {
+    color: #FFF;
+    font-weight: bold;
+    font-size: 24px;
+    text-align: center;
+  }
+  ion-back-button {
+    font-weight: bold;
+    margin-left: 10px;
+    color: #FFF;
+    font-size: 16px;
+  }
+
+  /* Logo */
+  .logo-container {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+  }
+  .logo-image {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+  }
+
+  /* Contenido */
+  .content-custom {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background-color: #FFF8E1;
+  }
+  .button-container {
+    width: 100%;
+    max-width: 400px;
+  }
+
+  /* Botones */
+  .custom-button {
+    margin: 10px 0;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    --background: transparent;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+  }
+  .primary-button {
+    --background: #FF7043; /* Naranja llamativo */
+    --color: #FFF;
+  }
+  .custom-button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+  }
+</style>

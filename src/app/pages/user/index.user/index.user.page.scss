@@ -1,0 +1,18 @@
+.content-custom {
+    --background: #fefae0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+  
+  .content-wrapper {
+    padding: 16px;
+  }
+  
+  .custom-button {
+    --background: #6b705c;
+    --background-hover: #a5a58d;
+    color: #ffffff;
+  }
+  

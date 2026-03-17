@@ -1,0 +1,112 @@
+<ion-header>
+  <ion-toolbar color="pastel-header">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/index" text="Volver" icon="chevron-back-outline" style="color: #6b705c;"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Pedidos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <style>
+    ion-toolbar[color="pastel-header"] {
+      --background: #fcd5ce;
+      --color: #6b705c;
+    }
+
+    ion-item {
+      background-color: #ffffff;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    ion-item:hover {
+      transform: scale(1.05);
+      box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.15);
+    }
+
+    ion-item.entregado {
+      text-decoration: line-through;
+      background-color: #d8e2dc;
+    }
+
+    ion-label {
+      color: #403d39;
+      font-family: 'Arial', sans-serif;
+      font-size: 1.1em;
+    }
+
+    ion-label h2 {
+      font-size: 1.3em;
+      font-weight: bold;
+      color: #6b705c;
+    }
+
+    ion-label p {
+      font-size: 1em;
+      color: #6b705c;
+    }
+
+    ion-label h3 {
+      font-size: 1.1em;
+      color: #6b705c;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    ion-list {
+      padding: 10px;
+    }
+
+    ul {
+      padding-left: 20px;
+      list-style-type: none;
+    }
+
+    li {
+      font-size: 0.95em;
+      color: #6b705c;
+    }
+
+    .button-entregar {
+      background-color: #6b705c;
+      color: #fff;
+      border-radius: 5px;
+      padding: 10px;
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .button-entregar:hover {
+      background-color: #a2b29f;
+      cursor: pointer;
+    }
+  </style>
+
+  <!-- Lista de pedidos -->
+  <ion-list>
+    <ion-item
+      *ngFor="let pedido of Pedido"
+      [class.entregado]="pedido.status === 'Entregado'"
+      (click)="marcarComoEntregado(pedido)">
+      <ion-label>
+        <h2>{{ pedido.nombreMatricula }}</h2>
+        <p><strong>Mesa:</strong> {{ pedido.mesa }}</p>
+        <p><strong>Mesero:</strong> {{ pedido.mesero }}</p>
+        <p><strong>Status:</strong> {{ pedido.status }}</p>
+        <h3>Productos:</h3>
+        <ul>
+          <li *ngFor="let producto of pedido.productos">
+            {{ producto.producto_id }} (Cantidad: {{ producto.cantidad }})
+          </li>
+        </ul>
+        <div class="button-entregar" *ngIf="pedido.status !== 'Entregado'" (click)="marcarComoEntregado(pedido)">
+          Marcar como entregado
+        </div>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+</ion-content>

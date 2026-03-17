@@ -1,0 +1,39 @@
+<ion-header [translucent]="true">
+  <ion-toolbar style="background-color: #FFF8E1;">
+    <ion-title style="display: flex; align-items: center; justify-content: center; font-style: italic; color: #6D4C41;">
+      <img
+        src="https://static.vecteezy.com/system/resources/previews/023/495/214/non_2x/coffee-shop-logo-design-png.png"
+        alt="Logo"
+        style="width: 45px; height: 45px; margin-right: 10px; border-radius: 50%; box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);"
+      />
+      Login
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" style="background-color: #FFF8E1;">
+  <form (ngSubmit)="onSubmit()" style="padding: 20px;">
+    <ion-item style="--background: #FFF; border-radius: 10px; margin-bottom: 20px;">
+      <ion-label position="floating" style="color: #FF7043; font-style: italic;">
+        Username <ion-text color="danger">*</ion-text>
+      </ion-label>
+      <ion-input [(ngModel)]="user.username" required name="username" type="text" style="font-style: italic;"></ion-input>
+    </ion-item>
+
+    <ion-item style="--background: #FFF; border-radius: 10px; margin-bottom: 20px;">
+      <ion-label position="floating" style="color: #FF7043; font-style: italic;">
+        Password <ion-text color="danger">*</ion-text>
+      </ion-label>
+      <ion-input [(ngModel)]="user.password" required name="password" type="password" style="font-style: italic;"></ion-input>
+    </ion-item>
+
+    <div style="display: flex; justify-content: center; gap: 10px; margin-top: 20px;">
+      <ion-button type="submit" style="--background: #FF7043; font-style: italic; color: #FFF; border-radius: 20px; width: 120px;">
+        Login
+      </ion-button>
+      <ion-button routerLink="/home" style="--background: #D32F2F; font-style: italic; color: #FFF; border-radius: 20px; width: 120px;">
+        Inicio
+      </ion-button>
+    </div>
+  </form>
+</ion-content>
